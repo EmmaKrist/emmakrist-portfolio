@@ -1,0 +1,23 @@
+GUIDE EMMAKRIST
+
+METTRE LE SITE EN LIGNE (une seule fois, sur ordinateur)
+1. Crée un compte sur github.com.
+2. Installe GitHub Desktop (desktop.github.com) et connecte-toi.
+3. File > New repository : nom "emmakrist", puis Create repository.
+4. Repository > Show in Explorer. Copie dans ce dossier index.html, contenu.js et le dossier medias.
+5. En bas à gauche : écris "site", clique Commit, puis Publish repository.
+   Décoche "Keep this code private".
+6. Sur github.com : ton dépôt > Settings > Pages > Source "Deploy from a branch",
+   Branch "main", dossier "/ (root)", puis Save.
+7. Attends quelques minutes. Ton lien : https://TON-PSEUDO.github.io/emmakrist/
+
+AJOUTER UN TRAVAIL
+1. Copie l'image ou la vidéo (MP4, 100 Mo maximum) dans "medias".
+   Nom simple, sans espace ni accent : mariage1.mp4
+2. Ouvre contenu.js avec le Bloc-notes.
+3. Sous "realisations", copie une ligne d'exemple, RETIRE les // et change le texte.
+4. Enregistre. Dans GitHub Desktop : Commit, puis Push.
+
+Même méthode pour les expériences, organisations et personnes.
+Respecte les guillemets et la virgule à la fin de chaque ligne.
+Les majuscules comptent : Photo.JPG et photo.jpg sont deux fichiers différents.

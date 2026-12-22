@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EmmaKrist | Communication, design et vidéo à Lomé</title>
+<meta name="description" content="Portfolio d'EmmaKrist : design graphique, couverture d'événements, montage vidéo, motion design et campagnes publicitaires.">
+<link rel="icon" href="medias/logo-couleur.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#020a24;--fond:#071a4a;--bleu:#0070f0;--ciel:#00b0ff;--glace:#cdefff;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--nuit);color:var(--glace);font:400 17px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;color:#fff;line-height:1.2}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:28px}
+canvas{position:fixed;inset:0;z-index:-1}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 5%;background:#020a24dd;backdrop-filter:blur(8px)}
+header img{height:38px}nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+a{color:inherit;text-decoration:none}nav a:hover{color:var(--ciel)}
+section{padding:80px 5%;max-width:1150px;margin:auto}
+#accueil{text-align:center;padding-top:20px}
+.logo{position:relative;max-width:760px;margin:auto;overflow:hidden;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent);animation:entree 1.4s ease-out both}
+.logo img{width:100%;display:block}
+.logo:after{content:"";position:absolute;inset:-20% auto -20% -30%;width:18%;transform:skewX(-35deg);background:linear-gradient(90deg,transparent,#fff9,transparent);animation:eclat 4.5s 1s infinite}
+@keyframes entree{from{opacity:0;transform:scale(.8);filter:blur(14px)}}
+@keyframes eclat{0%{left:-30%}35%,100%{left:130%}}
+#titre{font-size:clamp(1.3rem,4.5vw,2.3rem);min-height:2.6em}
+#titre:after{content:"|";color:var(--ciel)}
+.btn{display:inline-block;padding:13px 26px;margin:8px;border-radius:40px;background:linear-gradient(100deg,var(--bleu),var(--ciel));color:#fff;font-weight:600;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #00b0ff77}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.carte{background:linear-gradient(150deg,var(--fond),#041033);border:1px solid #00b0ff33;border-radius:16px 4px 16px 4px;padding:24px;transition:opacity .7s,transform .5s,box-shadow .3s}
+.carte:hover,.carte:active{box-shadow:0 0 34px #00b0ff66;transform:translateY(-6px) scale(1.02)}
+.carte h3{margin-bottom:8px;font-size:1.15rem}
+.cache{opacity:0;transform:translateY(50px) rotate(-1.5deg)}
+#exp{border-left:2px solid var(--ciel);padding-left:20px;display:grid;gap:18px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filtres button{font:inherit;padding:7px 18px;border-radius:30px;border:1px solid var(--ciel);background:none;color:var(--glace);cursor:pointer}
+.filtres button.actif{background:var(--bleu);color:#fff}
+.media{width:100%;aspect-ratio:4/5;object-fit:contain;background:#010616;border-radius:8px;display:block;margin-bottom:12px;cursor:pointer}
+.vide{border:2px dashed #00b0ff55;display:grid;place-items:center;text-align:center;padding:16px;cursor:default}
+dialog{border:0;background:none;margin:auto;max-width:96vw}dialog::backdrop{background:#010616ee}dialog img{max-width:94vw;max-height:90vh;display:block}
+footer{text-align:center;padding:40px 5%}footer img{height:60px}
+@media(max-width:600px){header{flex-direction:column}section{padding:56px 6%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.cache{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="fond"></canvas>
+<header><a href="#accueil"><img src="medias/logo-blanc.png" alt="EmmaKrist"></a>
+<nav><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#experience">Expérience</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a></nav></header>
+<section id="accueil"><div class="logo"><img src="medias/logo-couleur.jpg" alt="Logo EmmaKrist"></div>
+<h1 id="titre"></h1><a class="btn" href="#realisations">Voir mes réalisations</a><a class="btn" href="#contact">Me contacter</a></section>
+<section id="apropos"><h2>À propos</h2><p id="texte" style="max-width:65ch"></p></section>
+<section id="services"><h2>Services</h2><div class="grille" id="serv"></div></section>
+<section id="experience"><h2>Expérience</h2><div id="exp"></div></section>
+<section id="realisations"><h2>Réalisations</h2><div class="filtres" id="filtres"></div><div class="grille" id="travaux"></div></section>
+<section id="organisations"><h2>Ils m’ont fait confiance</h2><div class="grille" id="orgs"></div></section>
+<section id="personnes"><h2>Ce qu’ils en disent</h2><div class="grille" id="pers"></div></section>
+<section id="contact" style="text-align:center"><h2>Parlons de votre projet</h2>
+<a class="btn" href="https://wa.me/22897678459">WhatsApp : +228 97 67 84 59</a><a class="btn" href="tel:+22890729333">Appeler : +228 90 72 93 33</a><a class="btn" href="mailto:emmachrist206@gmail.com">emmachrist206@gmail.com</a></section>
+<footer><img src="medias/logo-blanc.png" alt=""><p>EmmaKrist, Lomé, Togo</p></footer>
+<dialog id="zoom" onclick="this.close()"><img alt=""></dialog>
+<script src="contenu.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const obs=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('cache');obs.unobserve(e.target)}}));
+function carte(parent,titre,lignes,media){const c=el('article','carte cache');if(media)c.append(media);c.append(el('h3','',titre));lignes.filter(Boolean).forEach(l=>c.append(el('p','',l)));c.style.transitionDelay=(parent.children.length%4)*.1+'s';parent.append(c);obs.observe(c)}
+function image(f,alt){const i=el('img','media');i.src='medias/'+f;i.alt=alt;i.loading='lazy';return i}
+const C=CONTENU;
+$('texte').textContent=C.apropos;
+[["Design graphique","Affiches, visuels pour les réseaux sociaux, logos et chartes graphiques."],
+["Couverture d’événements et montage vidéo","Cadrage et montage de vos événements, vidéos publicitaires et contenus courts."],
+["Motion design","Animation d’affiches, de logos et de messages."],
+["Communication","Plan de communication et création de contenus."],
+["Direction de campagnes publicitaires","Concept, coordination et suivi de votre campagne."]].forEach(s=>carte($('serv'),s[0],[s[1]]));
+(C.experiences.length?C.experiences:[{role:"Expérience à venir",texte:"Cet espace sera bientôt complété."}]).forEach(x=>carte($('exp'),x.role,[[x.structure,x.periode].filter(Boolean).join(', '),x.texte]));
+function montrer(cat){const g=$('travaux');g.textContent='';
+ const l=C.realisations.filter(r=>cat==='Tout'||r.categorie===cat);
+ l.forEach(r=>{let m;if(/\.(mp4|webm|mov)$/i.test(r.fichier)){m=el('video','media');m.src='medias/'+r.fichier+'#t=0.1';m.controls=true;m.playsInline=true;m.preload='metadata'}else{m=image(r.fichier,r.titre);m.onclick=()=>{$('zoom').firstChild.src=m.src;$('zoom').showModal()}}carte(g,r.titre,[r.categorie],m)});
+ if(!l.length)carte(g,cat==='Tout'?'Bientôt disponible':cat,[],el('div','media vide','Les travaux arrivent bientôt'))}
+['Tout','Affiches','Logos et chartes','Vidéos','Campagnes'].forEach((n,i)=>{const b=el('button',i?'':'actif',n);b.onclick=()=>{document.querySelectorAll('.filtres button').forEach(x=>x.className='');b.className='actif';montrer(n)};$('filtres').append(b)});
+montrer('Tout');
+if(!C.organisations.length)$('organisations').hidden=true;
+C.organisations.forEach(o=>carte($('orgs'),o.nom,[o.role],o.logo&&image(o.logo,o.nom)));
+if(!C.personnes.length)$('personnes').hidden=true;
+C.personnes.forEach(p=>carte($('pers'),p.nom,[p.role,p.mot],p.photo&&image(p.photo,p.nom)));
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=["Chargé de communication","Design graphique","Cadrage et montage vidéo","Campagnes publicitaires"];
+let i=0,n=0,sens=1;
+(function ecrire(){const t=T[i];n+=sens;$('titre').textContent=t.slice(0,n);let d=sens>0?70:30;if(n>=t.length){sens=-1;d=1600}else if(n<=0){sens=1;i=(i+1)%T.length}if(calme){$('titre').textContent=T.join(', ');return}setTimeout(ecrire,d)})();
+const cv=$('fond'),x=cv.getContext('2d');
+const P=Array.from({length:50},()=>[Math.random(),Math.random(),Math.random()]);
+function taille(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',taille);taille();
+(function dessiner(t=0){x.clearRect(0,0,cv.width,cv.height);P.forEach(([a,b,c])=>{const y=((b-t*(.000008+c*.00002))%1+1)%1;x.fillStyle=`rgba(0,176,255,${.15+c*.45})`;x.beginPath();x.arc(a*cv.width,y*cv.height,.8+c*2,0,7);x.fill()});if(!calme)requestAnimationFrame(dessiner)})();
+</script></body></html>
