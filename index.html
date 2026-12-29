@@ -108,7 +108,7 @@ function media(r,boucle,bouton,alt){const m=el('span','media'),i=el('img');i.alt
  if(bouton){const p=el('span','jouer');p.innerHTML='<svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg>';m.append(p)}return m}
 // accueil
 C.accroche.split(' ').forEach((m,i)=>{const s=el('span','',m);s.style.animationDelay=i*.07+'s';$('phrase').append(s,' ')});
-[['#videos',V,V.length+' vidéos',[0,4,2],14],['#affiches',A,A.length+' affiches',[4,6,0],11]].forEach(([h,l,t,ix,a])=>{const p=el('a','porte'),e=el('span','eventail');p.href=h;
+[['#videos',V,V.length+' vidéos',[0,4,2],14],['#affiches',A,A.length+' affiches',[1,3,2],11]].forEach(([h,l,t,ix,a])=>{const p=el('a','porte'),e=el('span','eventail');p.href=h;
  ix.filter(i=>l[i]).forEach((i,k)=>{const m=media(l[i],estVideo(l[i].fichier)&&k===2);const c=[-1,1,0][k];m.style.setProperty('--a',c*a+'deg');m.style.setProperty('--x',c*24+'%');e.append(m)});p.append(e,el('strong','',t));$('portes').append(p)});
 // scene des videos
 let ci=-1;const ec=V.map((r,i)=>{const b=el('button','ecran');b.type='button';b.setAttribute('aria-label',r.titre);const m=media(r,true,true);b.style.aspectRatio=ratio(r);const v=m.querySelector('video');v.piste=true;b.append(m);b.onclick=()=>i===ci?ouvrir(V,i):centrer(i);$('piste').append(b);return b});
@@ -123,7 +123,7 @@ const colle=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.tar
 function pendre(e,r,k){PEND.push({e,r,a:0,w:0,k})}
 function papier(r,i,ouvre,legende){const b=el('button','papier'+(calme?'':' attente')),p=el('span','pli');b.type='button';const m=media(r,estVideo(r.fichier),estVideo(r.fichier),r.titre);const g=rot[i%13];b.style.setProperty('--r',g+'deg');b.style.setProperty('--t',rub[i%8]+'deg');b.style.transform=`rotate(${g}deg)`;if(!estVideo(r.fichier))m.style.aspectRatio=ratio(r);
  p.append(m,el('span','ruban'));if(legende)p.append(el('em','',r.titre));b.append(p);b.onclick=ouvre;colle.observe(b);pendre(b,g,i%2?1:-1);return b}
-let petit=null;function mur(){const s=innerWidth<=700;if(s===petit)return;petit=s;PEND.splice(0,PEND.length,...PEND.filter(p=>!p.e.closest('#colle')));$('colle').textContent='';const mo=s?[1,2,2]:[2,4,4,3];let i=0,q=0;
+let petit=null;function mur(){const s=innerWidth<=700;if(s===petit)return;petit=s;PEND.splice(0,PEND.length,...PEND.filter(p=>!p.e.closest('#colle')));$('colle').textContent='';const mo=s?[1,2,2,2]:[3,4];let i=0,q=0;
  while(i<A.length){const n=mo[q++%mo.length],d=el('div','rang');A.slice(i,i+n).forEach((r,k)=>{const j=i+k,b=papier(r,j,()=>ouvrir(A,j),true);b.style.flex=`${ratio(r)} 1 0`;b.style.marginTop=(s?[0,18]:[0,34,12,46])[k%(s?2:4)]+'px';b.style.transitionDelay=k*.08+'s';d.append(b)});$('colle').append(d);i+=n}}
 // experience
 C.experiences.forEach((x,i)=>{const a=el('article','xp'),t=el('div','txt');if(x.logo){const g=el('img','logo');g.src='medias/'+x.logo;g.alt='Logo '+x.structure;t.append(g)}
@@ -133,7 +133,7 @@ C.experiences.forEach((x,i)=>{const a=el('article','xp'),t=el('div','txt');if(x.
  if(x.video){const r={titre:'Vidéo '+x.structure,fichier:x.video,format:[9,16]};a.append(papier(r,i+3,()=>ouvrir([r],0)))}$('exp').append(a)});
 // services : une creation suit la souris
 const par=f=>C.realisations.find(r=>r.fichier===f);
-[["Vidéographie et montage","Cadrage et montage de vos événements, vidéos publicitaires et contenus courts.","video-vegeta-3.mp4"],["Design graphique","Affiches, visuels pour les réseaux sociaux, logos et chartes graphiques.","affiche-weekend.jpg"],["Communication","Plan de communication et création de contenus.","affiche-asmd-reveillon.jpg"],["Direction de campagnes publicitaires","Concept, coordination et suivi de votre campagne.","affiche-botanika-2.jpg"]].forEach(s=>{const d=el('div','serv');d.append(el('h3','',s[0]),el('p','',s[1]));$('serv').append(d);
+[["Vidéographie et montage","Cadrage et montage de vos événements, vidéos publicitaires et contenus courts.","video-vegeta-3.mp4"],["Design graphique","Affiches, visuels pour les réseaux sociaux, logos et chartes graphiques.","affiche-weekend.jpg"],["Communication","Plan de communication et création de contenus.","affiche-asmd-noel.jpg"],["Direction de campagnes publicitaires","Concept, coordination et suivi de votre campagne.","affiche-botanika-2.jpg"]].forEach(s=>{const d=el('div','serv');d.append(el('h3','',s[0]),el('p','',s[1]));$('serv').append(d);
  d.onpointerenter=e=>{const r=par(s[2]);if(e.pointerType!=='mouse'||!r)return;const m=media(r,estVideo(r.fichier));m.style.aspectRatio=ratio(r);$('suit').replaceChildren(m);$('suit').style.opacity=1};d.onpointerleave=()=>$('suit').style.opacity=0});
 const S={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{S.tx=innerWidth*.54+(e.clientX/innerWidth-.5)*30;S.ty=Math.min(e.clientY-120,innerHeight-380)},{passive:true});
 // a propos : les mots s'allument en descendant
