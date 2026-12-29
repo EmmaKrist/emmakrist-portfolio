@@ -99,7 +99,7 @@ C.organisations.forEach(o=>carte($('orgs'),o.nom,[o.role],o.logo&&image(o.logo,o
 if(!C.personnes.length)$('personnes').hidden=true;
 C.personnes.forEach(p=>carte($('pers'),p.nom,[p.role,p.mot],p.photo&&image(p.photo,p.nom)));
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const T=["Vidéographie et montage","Design graphique","Chargé de communication","Campagnes publicitaires"];
+const T=["Vidéographie et montage","Design graphique","Motion design","Campagnes publicitaires"];
 let i=0,n=0,sens=1;
 (function ecrire(){const t=T[i];n+=sens;$('titre').textContent=t.slice(0,n);let d=sens>0?70:30;if(n>=t.length){sens=-1;d=1600}else if(n<=0){sens=1;i=(i+1)%T.length}if(calme){$('titre').textContent=T.join(', ');return}setTimeout(ecrire,d)})();
 const cv=$('fond'),x=cv.getContext('2d');
