@@ -1,6 +1,6 @@
 // TES CONTENUS : modifie seulement ce fichier. Les fichiers vont dans le dossier "medias".
 const CONTENU = {
-  apropos: "Je suis EmmaKrist, créatif basé à Lomé, au Togo. Je conçois des visuels, je filme et monte des vidéos et je dirige des campagnes publicitaires.",
+  apropos: "Je suis EmmaKrist, créatif basé à Lomé, au Togo. Je filme et monte des vidéos, je conçois des visuels et je dirige des campagnes publicitaires.",
 
   // logo : nom du fichier dans "medias". liens : le bouton reste caché tant que l'adresse est vide.
   experiences: [

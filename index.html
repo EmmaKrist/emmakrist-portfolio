@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EmmaKrist | Communication, design et vidéo à Lomé</title>
-<meta name="description" content="Portfolio d'EmmaKrist : design graphique, couverture d'événements, montage vidéo, motion design et campagnes publicitaires.">
+<meta name="description" content="Portfolio d'EmmaKrist : vidéographie, montage vidéo, couverture d'événements, design graphique, motion design et campagnes publicitaires.">
 <link rel="icon" href="medias/logo-couleur.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -73,8 +73,8 @@ function video(f,titre){const m=el('video','media');m.src='medias/'+f;m.poster='
 function image(f,alt){const i=el('img','media');i.src='medias/'+f;i.alt=alt;i.loading='lazy';return i}
 const C=CONTENU;
 $('texte').textContent=C.apropos;
-[["Design graphique","Affiches, visuels pour les réseaux sociaux, logos et chartes graphiques."],
-["Couverture d’événements et montage vidéo","Cadrage et montage de vos événements, vidéos publicitaires et contenus courts."],
+[["Vidéographie et montage","Cadrage et montage de vos événements, vidéos publicitaires et contenus courts."],
+["Design graphique","Affiches, visuels pour les réseaux sociaux, logos et chartes graphiques."],
 ["Motion design","Animation d’affiches, de logos et de messages."],
 ["Communication","Plan de communication et création de contenus."],
 ["Direction de campagnes publicitaires","Concept, coordination et suivi de votre campagne."]].forEach(s=>carte($('serv'),s[0],[s[1]]));
@@ -99,7 +99,7 @@ C.organisations.forEach(o=>carte($('orgs'),o.nom,[o.role],o.logo&&image(o.logo,o
 if(!C.personnes.length)$('personnes').hidden=true;
 C.personnes.forEach(p=>carte($('pers'),p.nom,[p.role,p.mot],p.photo&&image(p.photo,p.nom)));
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const T=["Chargé de communication","Design graphique","Cadrage et montage vidéo","Campagnes publicitaires"];
+const T=["Vidéographie et montage","Design graphique","Chargé de communication","Campagnes publicitaires"];
 let i=0,n=0,sens=1;
 (function ecrire(){const t=T[i];n+=sens;$('titre').textContent=t.slice(0,n);let d=sens>0?70:30;if(n>=t.length){sens=-1;d=1600}else if(n<=0){sens=1;i=(i+1)%T.length}if(calme){$('titre').textContent=T.join(', ');return}setTimeout(ecrire,d)})();
 const cv=$('fond'),x=cv.getContext('2d');
