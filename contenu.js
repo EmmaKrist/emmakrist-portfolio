@@ -1,6 +1,12 @@
 // TES CONTENUS : modifie seulement ce fichier. Les fichiers vont dans le dossier "medias".
 const CONTENU = {
-  apropos: "Je suis EmmaKrist, créatif basé à Lomé, au Togo. Je filme et monte des vidéos, je conçois des visuels et je dirige des campagnes publicitaires.",
+  accroche: "Une bonne idée mérite d'être vue.",
+  // Un paragraphe par ligne entre guillemets
+  apropos: [
+    "Moi, c'est Emmanuel, alias EmmaKrist, créatif basé à Lomé, au Togo. Je filme, je monte et je conçois des visuels pour les marques, les associations et les événements.",
+    "Du tournage à l'affiche, vous avez une seule personne pour toute votre campagne, et des créations qui vont ensemble.",
+    "Le plus intéressant n'est pas ce qui a déjà été fait, mais tout ce qui reste à réaliser.",
+  ],
 
   // logo : nom du fichier dans "medias". liens : le bouton reste caché tant que l'adresse est vide.
   experiences: [

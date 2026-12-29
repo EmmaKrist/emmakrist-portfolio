@@ -30,6 +30,7 @@ section{scroll-margin-top:60px;padding:80px 5%;max-width:1150px;margin:auto}
 .carte:hover,.carte:active{box-shadow:0 0 34px #00b0ff66;transform:translateY(-6px) scale(1.02)}
 .carte h3{margin-bottom:8px;font-size:1.15rem}
 .lien{display:inline-block;margin:12px 10px 0 0;padding:7px 18px;border-radius:30px;border:1px solid var(--ciel);color:#fff;font-weight:600}.lien:hover{background:var(--bleu)}
+#texte{max-width:65ch}#texte p+p{margin-top:16px}#texte .accroche{font:700 clamp(1.25rem,3.6vw,1.7rem)/1.3 Sora,system-ui,sans-serif;color:var(--ciel)}
 .cache{opacity:0;transform:translateY(50px) rotate(-1.5deg)}
 #exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
 .xp-tete{display:flex;align-items:center;gap:14px}.xp h3{font-size:1.4rem;margin:0}.xp-nom{line-height:1.35;font-size:.95rem}
@@ -53,7 +54,7 @@ footer{text-align:center;padding:40px 5%}footer img{height:60px}
 <nav><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#experience">Expérience</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a></nav></header>
 <section id="accueil"><div class="logo"><img src="medias/logo-couleur.jpg" alt="Logo EmmaKrist"></div>
 <h1 id="titre"></h1><a class="btn" href="#realisations">Voir mes réalisations</a><a class="btn" href="#contact">Me contacter</a></section>
-<section id="apropos"><h2>À propos</h2><p id="texte" style="max-width:65ch"></p></section>
+<section id="apropos"><h2>À propos</h2><div id="texte"></div></section>
 <section id="services"><h2>Services</h2><div class="grille" id="serv"></div></section>
 <section id="experience"><h2>Expérience</h2><div id="exp"></div></section>
 <section id="realisations"><h2>Réalisations</h2><div class="filtres" id="filtres"></div><div class="grille" id="travaux"></div></section>
@@ -72,7 +73,7 @@ function carte(parent,titre,lignes,media){const c=el('article','carte cache');if
 function video(f,titre){const m=el('video','media');m.src='medias/'+f;m.poster='medias/'+f.replace(/\.\w+$/,'.jpg');m.controls=true;m.playsInline=true;m.preload='none';m.setAttribute('aria-label',titre);m.onplay=()=>document.querySelectorAll('video').forEach(v=>v!==m&&v.pause());return m}
 function image(f,alt){const i=el('img','media');i.src='medias/'+f;i.alt=alt;i.loading='lazy';return i}
 const C=CONTENU;
-$('texte').textContent=C.apropos;
+if(C.accroche)$('texte').append(el('p','accroche',C.accroche));[].concat(C.apropos).forEach(t=>$('texte').append(el('p','',t)));
 [["Vidéographie et montage","Cadrage et montage de vos événements, vidéos publicitaires et contenus courts."],
 ["Design graphique","Affiches, visuels pour les réseaux sociaux, logos et chartes graphiques."],
 ["Communication","Plan de communication et création de contenus."],
